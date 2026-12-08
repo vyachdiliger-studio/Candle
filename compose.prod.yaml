@@ -1,5 +1,5 @@
 # Images are built and pushed by GitHub Actions (.github/workflows/ci.yml).
-# `make deploy` pulls them; `make prod-build` builds them on this machine instead.
+# `just up` pulls them; no SDK or build toolchain is needed on the server.
 services:
   api:
     image: ${IMAGE_REGISTRY:-ghcr.io/vyachdiliger-studio}/candle-api:${IMAGE_TAG:-latest}

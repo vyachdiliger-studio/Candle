@@ -2,7 +2,8 @@
 
 ## Services
 
-All services run in one Docker Compose project named `candle`.
+Application services run in one Docker Compose project named `candle`.
+The shared HTTPS edge is a separate project named `candle-edge`.
 
 | Service   | Image / build                     | Role |
 | --------- | --------------------------------- | ---- |
@@ -15,11 +16,13 @@ All services run in one Docker Compose project named `candle`.
 Volumes: `pg_data` (database), `media_data` (media files).
 
 ```text
-Internet ──HTTPS──> server Caddy (systemd) ──HTTP──> 127.0.0.1:8090 proxy ──> api / web / storage
+Internet ──HTTPS──> shared Caddy edge ──HTTP──> candle-router:80 ──> api / web / storage
 ```
 
-TLS is terminated by the server's own Caddy, which also serves other sites on the
-same server. In development nothing sits in front of `proxy`.
+TLS is terminated by the shared edge container, which can serve other sites too.
+Its configuration is versioned under `deploy/edge/`. In development nothing sits
+in front of `proxy`. The loopback port remains available for local checks or an
+existing host proxy (`CANDLE_ACCESS=network`).
 
 ## Routing
 
@@ -41,7 +44,7 @@ The API fetches the Flutter `index.html` from `http://web/index.html` to render
 - `compose.yaml` maps `.env` to ASP.NET Core settings (`Section__Key`) and refuses to
   start when a required secret is missing.
 - `appsettings.json` holds non-secret defaults; `appsettings.Development.json` holds
-  values for running the API from an IDE against `make dev`.
+   values for running the API from an IDE against `just dev`.
 - The Flutter app takes `API_BASE_URL` / `SHARE_BASE_URL` via `--dart-define`
   (defaults: production). The `web` image is built with both derived from `PUBLIC_URL`.
 - Outside Development the API refuses to start with an empty or placeholder JWT key.
@@ -55,13 +58,14 @@ Dockerfiles use stages like Aura: `base` (restore + sources), `dev`, `publish`/`
 sources. In production the `prod` stages are built by GitHub Actions on every push to
 `master` and pushed to GHCR as `candle-api` / `candle-web` with tags `latest` and the commit
 SHA; `compose.prod.yaml` pulls them (`IMAGE_REGISTRY`, `IMAGE_TAG`). The server never
-builds; `make prod-build` exists as a fallback. The Flutter SDK version is pinned in
+builds; `just up` pulls ready-made images. The Flutter SDK version is pinned in
 `frontend/app/Dockerfile` (`FLUTTER_VERSION`).
 
 ## Several projects on one server
 
-Only one process can own ports 80/443: the server's Caddy. Each project publishes one
-port on `127.0.0.1` and gets a site block in `/etc/caddy/Caddyfile`. If the server
-configuration should move into git later, the same Caddy can run as a separate
-`edge` Compose project on a shared Docker network; projects stay unchanged apart
-from the network.
+Only one process owns ports 80/443: the shared Caddy edge in `deploy/edge/`.
+Its site blocks and Compose configuration live in Git. Candle's internal proxy
+joins the external `candle-edge` network as `candle-router`; database and storage
+stay on the private application network. Other sites can join that network under
+unique aliases and add a versioned site block. `just edge-up` starts/reloads the
+edge. `CANDLE_ACCESS=network` keeps the loopback HTTP port for an existing host proxy.

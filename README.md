@@ -28,32 +28,36 @@ Candle/
 ├── compose.yaml
 ├── compose.dev.yaml
 ├── compose.prod.yaml
-└── Makefile
+└── justfile
 ```
 
 ## Development
 
-Only Docker and `make` are required.
+Host tools: Docker Compose, `just`, Python 3.
 
 ```bash
 cp .env.example .env
-make dev        # http://localhost:8090
-make lint       # backend + frontend checks
-make dev-down
+just dev        # http://localhost:8090
+just lint       # operations + backend + frontend checks
+just dev-down
 ```
 
-Flutter with hot reload runs on the host against `make dev`: `make app`.
+Flutter with hot reload runs on the host against `just dev`: `just app`.
 Details: [`docs/development.md`](docs/development.md).
 
 ## Deployment
 
-Push to `master` → GitHub Actions checks the code and publishes images to GHCR. Then on the server:
+Clone the repository on a prepared host, then:
 
 ```bash
-make deploy     # git pull + pull images + restart what changed
+just up                         # generates missing secrets, starts HTTPS + Candle
+# Or restore into a fresh installation:
+just up /path/to/backup.tar.gz   # database + media bundle
 ```
 
-First-time server setup and the move from the old layout:
+Update: `git pull --ff-only && just up`. `just backup` saves database + media.
+CI can also deploy automatically using the existing restricted production key.
+Setup, legacy backup restore, shared HTTPS routing and safety rules:
 [`docs/deployment.md`](docs/deployment.md).
 
 ## Documentation

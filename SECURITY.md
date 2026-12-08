@@ -30,7 +30,7 @@ Candle is a small volunteer project: we have no bug bounty.
 
 ## Rules for testing
 
-- Test against your own local setup (`make dev`, see `docs/development.md`)
+- Test against your own local setup (`just dev`, see `docs/development.md`)
   whenever possible.
 - On the production service (`candle.vyachdiliger.com`, the apps and the
   Telegram bot), use only your own accounts and data. Do not access, change or

@@ -1,0 +1,2 @@
+# Shared host entry point. Add other sites under sites/, then run `just edge-up`.
+import /etc/caddy/sites/*.caddy

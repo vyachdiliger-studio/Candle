@@ -13,23 +13,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: make lint-backend
+      - run: sudo apt-get update && sudo apt-get install -y just
+      - run: just lint-backend
 
   frontend:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: make lint-frontend
+      - run: sudo apt-get update && sudo apt-get install -y just
+      - run: just lint-frontend
 
   compose:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y just
+      - run: just lint-ops
       - name: Validate compose files
         run: |
           cp .env.example .env
           docker compose -f compose.yaml -f compose.dev.yaml config --quiet
           docker compose -f compose.yaml -f compose.prod.yaml config --quiet
+          docker compose -f compose.yaml -f compose.prod.yaml -f compose.edge.yaml config --quiet
+          docker compose --env-file .env -f deploy/edge/compose.yaml config --quiet
+          docker run --rm -e PUBLIC_URL=https://candle.example.com \
+            -v "$PWD/deploy/edge:/etc/caddy:ro" caddy:2.11-alpine \
+            caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+          docker run --rm -v "$PWD/deploy/Caddyfile:/etc/caddy/Caddyfile:ro" \
+            caddy:2.11-alpine caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+          python3 deploy/tests/routing_smoke.py
 
   secrets:
     runs-on: ubuntu-latest
@@ -40,7 +52,7 @@ jobs:
       - name: Scan for committed secrets (gitleaks)
         run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.30.0 git /repo --redact --verbose
 
-  # Production images for `make deploy`: ghcr.io/<owner>/candle-{api,web}:{latest,<sha>}.
+  # Production images for `just up`: ghcr.io/<owner>/candle-{api,web}:{latest,<sha>}.
   publish:
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     needs: [backend, frontend, compose, secrets]

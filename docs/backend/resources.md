@@ -6,7 +6,7 @@ metadata and object keys, never provider URLs. SeaweedFS stores bytes in the
 
 ## Run locally
 
-`make dev` starts storage, the API and the proxy (see `docs/development.md`).
+`just dev` starts storage, the API and the proxy (see `docs/development.md`).
 
 EF migrations run on API startup. The migration history was consolidated into
 InitialMigration; this baseline requires an empty database.

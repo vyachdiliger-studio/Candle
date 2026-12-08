@@ -11,7 +11,7 @@ The `web` service serves the Flutter build; the API fetches its `index.html`
 from `WebApp:EntryPointUrl` (`http://web/index.html` inside Compose) and caches it
 for one minute. The edge proxy (`deploy/Caddyfile`) sends `/candles/*` to the API
 with `handle`, not `handle_path`: the URL must not be stripped.
-`WebApp:PublicUrl` comes from `PUBLIC_URL`. A normal `make prod` / `make deploy`
+`WebApp:PublicUrl` comes from `PUBLIC_URL`. A normal `just up`
 rebuilds both images; no separate frontend upload step exists.
 
 ## Response behavior
