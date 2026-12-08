@@ -1,0 +1,13 @@
+# Join the shared HTTPS router. No Docker socket is exposed to the edge.
+services:
+  proxy:
+    networks:
+      default:
+      edge:
+        aliases:
+          - candle-router
+
+networks:
+  edge:
+    external: true
+    name: candle-edge

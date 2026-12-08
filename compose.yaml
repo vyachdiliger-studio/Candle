@@ -1,8 +1,14 @@
 name: candle
 
+x-candle:
+  access: ${CANDLE_ACCESS:-network}
+  public_url: ${PUBLIC_URL:?set PUBLIC_URL}
+  http_port: ${HTTP_PORT:-8090}
+  image_tag: ${IMAGE_TAG:-latest}
+
 # Shared definition. Use it through an overlay:
-#   make dev     -> compose.yaml + compose.dev.yaml   (images built locally)
-#   make deploy  -> compose.yaml + compose.prod.yaml  (images pulled from GHCR, built by CI)
+#   just dev -> compose.yaml + compose.dev.yaml (images built locally)
+#   just up  -> compose.yaml + compose.prod.yaml (+ compose.edge.yaml for HTTPS)
 # All secrets come from .env (see .env.example).
 
 services:
@@ -39,11 +45,11 @@ services:
         SHARE_BASE_URL: ${PUBLIC_URL}
 
   # Candle's single entry point (plain HTTP). TLS is terminated in front of it:
-  # by the server's Caddy in production, not at all in development.
+  # by the shared containerized edge (or an existing proxy), not in development.
   proxy:
     image: caddy:2.11-alpine
     volumes:
-      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./deploy:/etc/caddy:ro
     ports:
       - "${HTTP_BIND:-127.0.0.1}:${HTTP_PORT:-8090}:80"
     depends_on:
@@ -70,7 +76,7 @@ services:
     volumes:
       - pg_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U candle -d candle"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U candle -d candle"]
       interval: 5s
       timeout: 5s
       retries: 10

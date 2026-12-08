@@ -7,7 +7,7 @@ Candle is a live app: merged work reaches real users.
 1. **Pick an issue.** Comment "I'll take this"; a maintainer assigns it.
 2. **Deadline: 7 days.** No PR or update within 7 days: the issue goes back to the pool.
 3. **One issue, one PR.** Small, focused changes, no unrelated refactoring.
-4. **CI must be green** (`make lint`) before review.
+4. **CI must be green** (`just lint`) before review.
 5. **Review.** Two maintainers review every PR.
 
 New ideas: open an issue first. The roadmap is owned by the maintainers.

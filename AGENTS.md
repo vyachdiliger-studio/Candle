@@ -9,10 +9,10 @@ Architecture: `docs/architecture.md`. Workflow: `docs/development.md`.
 
 ## Commands
 
-- Run everything: `cp .env.example .env && make dev` (http://localhost:8090)
-- Verify before finishing: `make lint` must pass (backend build with warnings as
+- Run everything: `cp .env.example .env && just dev` (http://localhost:8090)
+- Verify before finishing: `just lint` must pass (operations tests, backend build with warnings as
   errors + `dotnet test` + `dotnet format`; `flutter analyze` + `dart format` + `flutter test`).
-- Apply formatting: `make format`.
+- Apply formatting: `just format`.
 
 ## Backend (`backend/api`, `backend/bot`)
 
