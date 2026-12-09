@@ -84,11 +84,12 @@ certificates automatically, persisted in the edge's volumes. Point the domain's
 A record (and any AAAA record) at the new machine and allow inbound 80/443.
 `just check` checks local HTTP only: verify public HTTPS separately after DNS.
 
-For additional sites, add their blocks to `deploy/edge/sites/*.caddy` and run
-`just edge-up`. Containerized sites can join the external `candle-edge` network
+Sites of other projects do not belong in this repository. Their site blocks go
+to `/srv/edge/sites/*.caddy` on the host (override with `EDGE_HOST_DIR` in `.env`),
+static files to `/srv/edge/www/<site>/` (served inside the edge as `/srv/www/<site>`);
+then run `just edge-up`. Each project keeps the source of those files and copies them
+there itself. Containerized sites can join the external `candle-edge` network
 under a unique alias. Do not launch a separate edge on 80/443 for each site.
-The shared entry point is currently maintained from this checkout; all imported
-site files must live here, so it can be recreated from Git, not hand-edited on a host.
 Never expose the Docker socket or connect the database/storage directly to edge.
 
 If a host proxy already owns 80/443, set `CANDLE_ACCESS=network`:

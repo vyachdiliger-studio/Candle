@@ -12,6 +12,9 @@ services:
       - "443:443/udp"
     volumes:
       - ./:/etc/caddy:ro
+      # Other projects' site blocks and static files, owned by those projects.
+      - ${EDGE_HOST_DIR:-/srv/edge}/sites:/etc/caddy-host:ro
+      - ${EDGE_HOST_DIR:-/srv/edge}/www:/srv/www:ro
       - certificates:/data
       - config:/config
     networks:

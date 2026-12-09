@@ -1,2 +1,4 @@
-# Shared host entry point. Add other sites under sites/, then run `just edge-up`.
+# Shared host entry point. Candle's site is versioned under sites/; sites of other
+# projects live on the host in EDGE_HOST_DIR/sites (see docs/deployment.md).
 import /etc/caddy/sites/*.caddy
+import /etc/caddy-host/*.caddy
