@@ -1,7 +1,9 @@
 import "package:candle_frontend/l10n/localization.dart";
 import "package:candle_frontend/core/constants/app_colors.dart";
 import "package:candle_frontend/core/constants/sizes.dart";
+import "package:candle_frontend/core/platform/external_link.dart";
 import "package:candle_frontend/core/platform/reload_app.dart";
+import "package:candle_frontend/features/settings/application/bug_report_provider.dart";
 import "package:candle_frontend/features/user/user.dart";
 import "package:candle_frontend/features/user/presentation/widgets/user_avatar.dart";
 import "package:flutter/material.dart";
@@ -64,12 +66,29 @@ class AppDrawer extends ConsumerWidget {
                 context.pushNamed("settings");
               },
             ),
+            _DrawerItem(
+              icon: Icons.bug_report_outlined,
+              label: context.l10n.reportBug,
+              onTap: () => _reportBug(context, ref),
+            ),
             const Spacer(),
             if (kIsWeb) const _ReloadButton(),
           ],
         ),
       ),
     );
+  }
+}
+
+/// Opens the GitHub bug form with platform and app version filled in.
+Future<void> _reportBug(BuildContext context, WidgetRef ref) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final failed = context.l10n.openLinkFailed;
+  final open = ref.read(externalLinkOpenerProvider);
+  final uri = ref.read(bugReportUriProvider.future);
+  Navigator.pop(context);
+  if (!await open(await uri)) {
+    messenger.showSnackBar(SnackBar(content: Text(failed)));
   }
 }
 

@@ -13,18 +13,22 @@ When Settings is opened directly by URL, its back button goes to the application
 root (login for guests). When pushed from another screen, it returns to that
 screen. The shared page shell honors the active nested route's pop/exit guards.
 
-<<<<<<< HEAD
 The changelog is a short list of user-facing changes in the current version,
-written for end users (no tester instructions), bundled with the application. Update the `release*Title` / `release*Body` entries in both
-`frontend/app/lib/l10n/app_en.arb`, `app_ru.arb` and `app_uk.arb` when preparing a release. Add or
-=======
-The changelog is a curated list of changes and manual test scenarios bundled with
-the application. Update the `release*Title` / `release*Body` entries in both
-`frontend/app/lib/l10n/app_en.arb`, `app_ru.arb`, `app_uk.arb` and `app_th.arb` when preparing a release. Add or
->>>>>>> feat/thai-localization
+written for end users (no tester instructions), bundled with the application.
+Update the `release*Title` / `release*Body` entries in `frontend/app/lib/l10n/app_en.arb`,
+`app_ru.arb`, `app_uk.arb` and `app_th.arb` when preparing a release. Add or
 remove corresponding entries in `app_info_tile.dart`. These notes describe the
 frontend artifact, not the current backend deployment. Do not fetch notes from
 `master`: an older installed client must keep its own notes.
+
+## Reporting a bug
+
+The drawer's Report a bug item opens the repository's GitHub bug form
+(`.github/ISSUE_TEMPLATE/bug.yml`) in the browser, with the Platform and app version
+field (`env`) prefilled from the same build information, for example
+`Android, app 1.1.0 (5)`. The repository URL lives only in
+`AppConfig.repositoryUrl`. If no browser can open the link, a snackbar says so.
+Tests: `test/features/settings/bug_report_test.dart`, `test/app/app_drawer_test.dart`.
 
 ## Build metadata
 
