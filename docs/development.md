@@ -48,6 +48,11 @@ flutter pub get
 dart run build_runner build --delete-conflicting-outputs
 ```
 
+### Telegram bot
+
+The bot is off by default. To work on it with your own test bot (BotFather, tunnel,
+webhook), follow [`backend/bot/README.md`](../backend/bot/README.md).
+
 ### API from an IDE
 
 Stop the `api` container (`docker compose -p candle-dev -f compose.yaml -f compose.dev.yaml stop api`)
