@@ -23,6 +23,10 @@ class AppConfig {
     defaultValue: "https://candle.vyachdiliger.com",
   );
 
+  /// Public source repository. Issue links are built from it; change it here
+  /// if the repository moves.
+  static const String repositoryUrl = "https://github.com/vyachdiliger-studio/Candle";
+
   static const String photonBaseUrl = "https://photon.komoot.io";
   static const String googleWebClientId =
       "663018526652-36cov1evmf91lj14ai4mckvrveb2h9k2.apps.googleusercontent.com";

@@ -21,6 +21,15 @@ remove corresponding entries in `app_info_tile.dart`. These notes describe the
 frontend artifact, not the current backend deployment. Do not fetch notes from
 `master`: an older installed client must keep its own notes.
 
+## Reporting a bug
+
+The drawer's Report a bug item opens the repository's GitHub bug form
+(`.github/ISSUE_TEMPLATE/bug.yml`) in the browser, with the Platform and app version
+field (`env`) prefilled from the same build information, for example
+`Android, app 1.1.0 (5)`. The repository URL lives only in
+`AppConfig.repositoryUrl`. If no browser can open the link, a snackbar says so.
+Tests: `test/features/settings/bug_report_test.dart`, `test/app/app_drawer_test.dart`.
+
 ## Build metadata
 
 The web image accepts optional `BUILD_COMMIT` and `BUILD_NUMBER` build arguments.

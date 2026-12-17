@@ -34,6 +34,8 @@
   "noUsername": "No username yet",
   "reloading": "Reloading…",
   "reloadApp": "Reload app",
+  "reportBug": "Report a bug",
+  "openLinkFailed": "Could not open the link. Check that a browser is available and try again.",
   "unsavedChanges": "Unsaved changes will be lost",
   "reloadFailed": "Could not reload. Check your connection and try again.",
   "updateFailed": "Could not update. Check your connection and try again.",
