@@ -30,7 +30,7 @@ RUN dotnet publish api/CandleBackend.csproj \
     /p:UseAppHost=false
 
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.13 AS prod
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16 AS prod
 
 # Npgsql probes GSSAPI on connect and logs an error without this library.
 RUN apt-get update \
