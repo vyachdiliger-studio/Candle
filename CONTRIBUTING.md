@@ -27,6 +27,13 @@ New ideas: open an issue first. The roadmap is owned by the maintainers.
 - Update `docs/` when you change documented behaviour.
 - AI-assisted code is welcome; you are responsible for running and testing it.
 
+## Get credited
+
+Add yourself to [`frontend/app/assets/contributors.json`](frontend/app/assets/contributors.json)
+in your first pull request: `name`, `github` (your login), `role` (a few words in English,
+e.g. "Ukrainian translation") and optionally `avatarUrl` (HTTPS). The app shows the
+list on the Contributors screen.
+
 ## Commit messages
 
 Conventional style with a scope: `feat(candles): add supporter count`,

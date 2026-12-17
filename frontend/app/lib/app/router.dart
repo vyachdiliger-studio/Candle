@@ -1,3 +1,4 @@
+import "package:candle_frontend/features/contributors/presentation/contributors_screen.dart";
 import "package:candle_frontend/features/settings/presentation/settings_screen.dart";
 import "package:candle_frontend/l10n/localization.dart";
 import "package:flutter/material.dart";
@@ -69,7 +70,7 @@ final routerProvider = Provider<GoRouter>((ref) {
 
     // Public candle links can be read without signing in. The normal entry
     // point still requires a session before presenting creation controls.
-    const guestAllowed = {"/login", "/map", "/privacy", "/settings"};
+    const guestAllowed = {"/login", "/map", "/privacy", "/settings", "/contributors"};
     final from = state.uri.queryParameters["from"];
     final destination =
         from != null &&
@@ -162,6 +163,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             builder: (context, state, child) {
               final title = switch (state.topRoute?.name) {
                 "settings" => context.l10n.settings,
+                "contributors" => context.l10n.contributors,
                 "profile" => context.l10n.profile,
                 "map" => context.l10n.map,
                 "candle" => context.l10n.candle,
@@ -190,6 +192,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: "/settings",
                 name: "settings",
                 builder: (_, _) => const SettingsScreen(),
+              ),
+              GoRoute(
+                path: "/contributors",
+                name: "contributors",
+                builder: (_, _) => const ContributorsScreen(),
               ),
               GoRoute(
                 path: "/profile",

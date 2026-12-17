@@ -67,6 +67,14 @@ class AppDrawer extends ConsumerWidget {
               },
             ),
             _DrawerItem(
+              icon: Icons.people_outline,
+              label: context.l10n.contributors,
+              onTap: () {
+                Navigator.pop(context);
+                context.pushNamed("contributors");
+              },
+            ),
+            _DrawerItem(
               icon: Icons.bug_report_outlined,
               label: context.l10n.reportBug,
               onTap: () => _reportBug(context, ref),
